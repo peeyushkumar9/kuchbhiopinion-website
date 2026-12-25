@@ -17,6 +17,7 @@ A static site built with **Jekyll as built in to GitHub Pages** (GitHub builds i
 | `_data/ticker.yml` | The jokes in the orange BREAKING ticker under the menu |
 | `memes/index.html` | The full meme gallery at `/memes/` (the home page shows the latest 10 in two sliding rows) |
 | `blog/index.html`, `authors/index.html` | The Blog page and the Authors page |
+| `sky/` | KBO Taramandal, the interactive planetarium at `/sky/` (see below) |
 | `styles.css`, `script.js` | All styles and behaviour (menu, lightbox, "Load more", copy link) |
 | `assets/brand/` | Logos and square profile image (also used for sharing previews). The `*_280_transparent.png` logos are the ones in the menu: the light-text one for Night mode, the dark-text one for Day mode |
 | `assets/memes/` | Meme images; the gallery is built from this folder automatically |
@@ -79,6 +80,22 @@ The orange strip under the menu shows one-line jokes. To change them:
 4. Click **Save**. The strip is live in about a minute.
 
 Without Pages CMS: edit `_data/ticker.yml` (same two fields per item). Keep it non-political.
+
+### KBO Taramandal (`/sky/`)
+
+An interactive night sky with a guided tour. It works by itself: tonight's sky, the Moon and planets are calculated in the visitor's browser, so there is nothing to update daily.
+
+| File | What it is |
+| --- | --- |
+| `sky/index.html` | The page and its styles |
+| `sky/content.js` | **All the words**: tour text (`hl` = Hinglish, `en` = English, `v` = Hindi script read by the phone's voice), buttons, cities, Indian names |
+| `sky/astro.js` | Position calculations for the Sun, Moon and planets (1950 to 2049) |
+| `sky/sky.js` | Drawing, controls, tour, voice, location and compass |
+| `sky/sky-data.json` | Stars, constellation lines and the Milky Way |
+| `sky/star-data-licence.txt` | Licence of the star data. Keep this file and the credit line in Settings |
+| `sky/card.jpg`, `sky/share.jpg` | Picture on the home page card, and the picture shown when the link is shared |
+
+To change what the tour says, edit the text in the `TOUR` list in `sky/content.js`. Change `hl`, `en` and `v` together. Location is used only on the visitor's device and is never saved or sent. For local checks, open `/sky/#test`.
 
 ### Add an author
 
