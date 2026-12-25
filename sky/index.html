@@ -1,0 +1,144 @@
+---
+layout: null
+title: "KBO Taramandal: aaj raat ka aasman"
+description: "Aaj raat aasman mein kya dikh raha hai? Taare, grah, Chaand aur tara-samooh live dekho, Hinglish mein guided tour ke saath. Free interactive planetarium for Indian cities."
+image: /sky/share.jpg
+---
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+{% seo %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icons/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Night subject: one dark palette in both themes. KBO colours. */
+:root{color-scheme:dark;--bg:#05060f;--panel:#141416fa;--ink:#f8f6f0;--mute:#b3b1ac;--line:#ffffff24;--or:#ff4a12;--or2:#ff8a3d;--on:#141416}
+.red{--panel:#160403fa;--ink:#ff6a55;--mute:#c4483a;--line:#ff4a3340;--or:#c22a16;--or2:#ff5a44;--on:#120302}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:#ffffff0f;border-radius:999px;padding:0 16px;font-weight:600;white-space:nowrap}
+button:hover{border-color:var(--or2)}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+button.go{background:var(--or);border-color:var(--or);color:var(--on);font-weight:700}
+button.ic{width:44px;padding:0;display:inline-grid;place-items:center;flex:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.red img{filter:sepia(1) saturate(8) hue-rotate(-40deg) brightness(.6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#sky:active{cursor:grabbing}
+header{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;pointer-events:none}
+header>*{pointer-events:auto}
+header img{height:40px;width:auto;display:block}
+h1{margin:0;font:400 28px/1 Anton,Impact,sans-serif;letter-spacing:.3px}
+h1+p{margin:2px 0 0;font:600 20px/1 Caveat,cursive;color:var(--or2)}
+header .sp{flex:1;pointer-events:none}
+header button{background:var(--panel);display:inline-flex;align-items:center;gap:8px}
+@media(max-width:480px){h1{font-size:24px}h1+p{font-size:clamp(16px,5vw,20px);white-space:nowrap}header img{height:34px}header .t{display:none}header button{width:44px;padding:0;display:inline-grid;place-items:center}}
+</style>
+<canvas id="sky" tabindex="0" role="img" aria-label="Night sky. Arrow keys look around, plus and minus zoom."></canvas>
+<header>
+  <a href="{{ '/' | relative_url }}" aria-label="Kuch Bhi Opinion, home"><img src="{{ '/assets/brand/KBO_logo_dark_280_transparent.png' | relative_url }}" alt="" width="100" height="40"></a>
+  <div><h1>Taramandal</h1><p data-t="sub">Aaj raat ka aasman</p></div>
+  <span class="sp"></span>
+  <button id="bSearch" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="t" data-t="search">Khojo</span></button>
+  <button id="bOpts" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="t" data-t="opts">Settings</span></button>
+</header>
+
+<style>
+.drop{top:70px;right:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 90px);overflow:auto;padding:16px;z-index:5}
+.drop label{display:block;font-weight:600;margin:0 0 12px}
+.drop input[type=text],.drop input[type=date],.drop select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#26262a;font-weight:400}
+.red .drop input,.red .drop select{background:#240806}
+.drop label.ck{display:flex;gap:12px;align-items:center;min-height:44px;margin:0}
+.ck input{width:22px;height:22px;accent-color:var(--or);flex:none}
+.drop small,.drop .n{color:var(--mute);font-size:13px;font-weight:400}
+.seg{display:flex;gap:8px;margin:4px 0 12px}.seg button{flex:1}.seg button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on)}
+#res{display:grid;gap:4px;margin:12px 0 0}
+#res button{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:12px;text-align:left;white-space:normal;border-color:transparent}
+#res span{color:var(--mute);font-weight:400;font-size:14px;text-align:right}
+</style>
+<section id="pSearch" class="panel drop" hidden>
+  <label><span data-t="find">Taara, grah ya tara-samooh ka naam</span><input id="q" type="text" autocomplete="off" spellcheck="false"></label>
+  <p id="resT" class="n" style="margin:0"></p><div id="res"></div>
+</section>
+<section id="pOpts" class="panel drop" hidden>
+  <span data-t="lang" style="font-weight:600">Bhasha</span>
+  <div class="seg"><button id="lhl" aria-pressed="true">Hinglish</button><button id="len" aria-pressed="false">English</button></div>
+  <label style="margin-bottom:8px"><span data-t="city">Sheher</span><select id="city"></select></label>
+  <button id="bGeo" type="button" data-t="geo" style="width:100%">Meri location use karo</button>
+  <p class="n" data-t="geoNote" style="margin:4px 0 12px">Location sirf aapke device par rehti hai</p>
+  <label><span data-t="date">Raat ki tareekh</span><input id="date" type="date" min="1950-01-01" max="2049-12-31"></label>
+  <label class="ck"><input id="oLines" type="checkbox"><span data-t="lines">Tara-samooh ki lakeerein</span></label>
+  <label class="ck"><input id="oNames" type="checkbox"><span data-t="names">Naam dikhao</span></label>
+  <label class="ck"><input id="oVoice" type="checkbox"><span data-t="voice">Tour mein awaaz</span></label>
+  <label style="margin:4px 0 12px"><span data-t="pickV">Awaaz chuno</span><span style="display:flex;gap:8px;align-items:end"><select id="vPick"></select><button id="vTest" type="button" data-t="test" style="flex:none;padding:0 12px">Sunkar dekho</button></span></label>
+  <label class="ck"><input id="oRed" type="checkbox"><span><span data-t="red">Laal night mode</span><br><small data-t="redNote">Bahar chhat par ankhon ko aaram</small></span></label>
+  <p class="n" data-t="tip" style="margin:12px 0"></p><p class="n" data-t="credit" style="margin:0"></p>
+</section>
+
+<style>
+.low{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center;pointer-events:none}
+.low>*{pointer-events:auto;position:relative;width:min(760px,100%);padding:14px 16px}
+#dock .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:baseline}
+#when{font-weight:700;font-variant-numeric:tabular-nums}#where{color:var(--mute);font-size:14px}
+#tm{appearance:none;-webkit-appearance:none;width:100%;height:36px;background:none;margin:2px 0;display:block;cursor:pointer}
+#tm::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:var(--trk,#334)}
+#tm::-moz-range-track{height:10px;border-radius:9px;background:var(--trk,#334)}
+#tm::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:var(--or);border:3px solid var(--ink)}
+#tm::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--or);border:3px solid var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns .go{flex:1 1 170px}
+.card h2{margin:0;font:400 30px/1.1 Anton,Impact,sans-serif;padding-right:52px}
+.card h2+p{margin:4px 0 0;color:var(--or2);font-weight:600}
+.card .x{position:absolute;top:12px;right:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:12px 0 0}
+.facts div{display:grid}.facts dt{color:var(--mute);font-size:13px}.facts dd{margin:0;font-weight:600}
+#card .say{margin:10px 0 0}
+#tour .say{margin:8px 0 12px;font-size:17px}
+#bar{height:4px;border-radius:4px;background:var(--line);margin:0 0 12px;overflow:hidden}#bar i{display:block;height:100%;background:var(--or)}
+#msg{width:auto;max-width:100%;padding:8px 16px;font-weight:600;font-size:15px;text-align:center}
+@media(min-width:1000px){#card{position:fixed;left:12px;top:84px;width:350px}}
+@media(max-width:999px){.low:has(#card:not([hidden])) #dock{display:none}}
+@media(max-width:480px){.btns button{flex:1 1 auto;padding:0 6px}.btns .go{flex:1 0 100%;order:-1}}
+@media(max-height:520px){.low>*{padding:10px 14px}.card h2{font-size:24px}#tour .say{font-size:15px;margin:4px 0 8px}}
+</style>
+<div class="low" id="low">
+  <p id="msg" class="panel" hidden style="margin:0" role="status"></p>
+  <section id="card" class="panel card" hidden aria-live="polite">
+    <h2 id="cN"></h2><p id="cK"></p>
+    <button class="ic x" id="cX" aria-label="Band karo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p id="cS" class="say"></p><dl class="facts" id="cF"></dl>
+    <button id="cGo" class="go" style="margin-top:12px" data-t="go">Uday ke baad ka time dikhao</button>
+  </section>
+  <section id="tour" class="panel card" hidden>
+    <div id="bar"><i></i></div>
+    <h2 id="tN"></h2><p id="tW"></p>
+    <button class="ic x" id="tX" aria-label="Tour khatam"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p id="tS" class="say" aria-live="polite"></p>
+    <div class="btns"><button id="tP" data-t="prev">Pichla</button><button id="tH" data-t="hold">Roko</button><button id="tNx" class="go" data-t="next">Agla</button></div>
+  </section>
+  <section id="dock" class="panel">
+    <div class="top"><span id="when"></span><span id="where"></span></div>
+    <input id="tm" type="range" min="0" max="1439" step="1" aria-label="Raat ka time">
+    <div class="btns"><button id="bTour" class="go" data-t="start">Tour shuru karo</button><button id="bNow" data-t="now">Abhi</button><button id="bPlay" aria-pressed="false" data-t="play">Time chalao</button><button id="bAim" aria-pressed="false" data-t="aim" hidden>Compass</button></div>
+  </section>
+</div>
+<noscript><p class="panel" style="left:12px;right:12px;top:80px;padding:16px">Is page ke liye JavaScript zaroori hai. This page needs JavaScript.</p></noscript>
+<script src="astro.js"></script>
+<script src="content.js"></script>
+<script src="sky.js"></script>
+</body>
+</html>
